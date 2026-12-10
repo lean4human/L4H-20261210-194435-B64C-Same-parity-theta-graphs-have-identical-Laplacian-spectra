@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-194435-B64C-Same-parity-theta-graphs-have-identical-Laplacian-spectra",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "The graph $\\Theta_{a,b,c}$ consists of three paths of edge lengths $a,b,c$ with the same two terminals and disjoint interiors. Its edges are exactly the edges of those paths. For a graph $G$ with adjacency matrix $A$ and diagonal degree matrix $D$, write $L=D-A$ for its Laplacian and $Q=D+A$ for its signless Laplacian. Multiplicity means algebraic multiplicity, the order of a real root of $\\det(zI-X)$ for the matrix $X$, extended by zero at real numbers outside the spectrum. Write $\\operatorname{mm}_X(G)$ for the largest algebraic eigenvalue multiplicity of the matrix $X$ on $G$. The metric dimension $\\dim G$ is the minimum size of a set of vertices whose shortest-path distances distinguish every pair of vertices. For integer lengths $2\\le a\\le b\\le c$ that are all even or all odd, $G=\\Theta_{a,b,c}$ is bipartite, meaning its vertices can be colored in two colors with different colors at the ends of every edge. There is such a coloring for which the diagonal matrix $S$, taking $+1$ on one color and $-1$ on the other, satisfies $SLS=Q$. In particular $L$ and $Q$ have the same characteristic polynomial and the same multiplicity at every real value. Hence $\\operatorname{mm}_L(G)=\\dim G$ if and only if $\\operatorname{mm}_Q(G)=\\dim G$.",
+          "title": "Same-parity theta graphs have identical Laplacian spectra",
+          "value": "The paper uses the bipartite case to explain why the two equality tests can differ only in other parity configurations.\n\nColor each path alternately starting with the same color at the first terminal. The common parity gives a consistent color at the other terminal, and the diagonal sign matrix then fixes $D$ and negates $A$ by conjugation. Similarity preserves the entire characteristic polynomial, so both equality tests have the same outcome."
+        },
+        "zh": {
+          "statement": "图 $\\Theta_{a,b,c}$ 由三条边数分别为 $a,b,c$ 的路径组成。这三条路径共用两个端点，内部顶点两两不交，图的边恰为这三条路径的边。对邻接矩阵为 $A$、以各顶点的度为对角元的矩阵为 $D$ 的图 $G$，记其拉普拉斯矩阵为 $L=D-A$，无符号拉普拉斯矩阵为 $Q=D+A$。重数指代数重数，即实数作为矩阵 $X$ 的特征多项式 $\\det(zI-X)$ 的根的重数。谱以外的实数重数记为零。记 $\\operatorname{mm}_X(G)$ 为图 $G$ 的矩阵 $X$ 的最大特征值代数重数。度量维数 $\\dim G$ 是能够区分任意两个顶点的最小顶点集的大小，其中区分依据是到集合中各顶点的最短路径距离。若整数长度 $2\\le a\\le b\\le c$ 全为偶数或全为奇数，则 $G=\\Theta_{a,b,c}$ 是二分图，即可以用两种颜色给顶点染色，使每条边的两个端点颜色不同。存在这样的染色，使得在一类顶点上取 $+1$、在另一类上取 $-1$ 的对角矩阵 $S$ 满足 $SLS=Q$。特别地，$L$ 和 $Q$ 的特征多项式相同，且在每个实数处的重数都相同。因此 $\\operatorname{mm}_L(G)=\\dim G$ 当且仅当 $\\operatorname{mm}_Q(G)=\\dim G$。",
+          "title": "同奇偶 θ 图的两种拉普拉斯矩阵同谱",
+          "value": "论文用二分图情形说明，只有在其他奇偶配置下，两个等式的判定结果才可能不同。\n\n从第一个端点的同一种颜色开始，沿各条路径交替染色。由于三条路径的长度奇偶性相同，另一端点的颜色一致，而用对角符号矩阵作共轭保持 $D$ 不变并将 $A$ 变为其相反数。相似变换保持整个特征多项式，所以两个等式的判定结果相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 630–634, 892–895",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang give the same-parity consequence in their treatment of Problem 29 of Alfuraidan, Khan and Sauras-Altuzarra.",
+        "revision": "898bed98c528f62b9c0972c9fcd6f2b402e1e570",
+        "sha256": "08c26c09f9c9fcec10e566ca4571ac3d570efd714f7825c4ce56dc0b1ce7364a"
+      },
+      "state": "preparing",
+      "target_digest": "728173ab36f592f4c3149e2fb94e4b579f5cd14b8fb59bf6b49dedf52a1c93b3"
+    }
+  }
 }
