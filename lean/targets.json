@@ -24,6 +24,30 @@
           "value": "论文用二分图情形说明，只有在其他奇偶配置下，两个等式的判定结果才可能不同。\n\n从第一个端点的同一种颜色开始，沿各条路径交替染色。由于三条路径的长度奇偶性相同，另一端点的颜色一致，而用对角符号矩阵作共轭保持 $D$ 不变并将 $A$ 变为其相反数。相似变换保持整个特征多项式，所以两个等式的判定结果相同。"
         }
       },
+      "review": {
+        "boundary_cases": "All-even and all-odd triples are included, with repeated lengths allowed. The length-two lower endpoint is included, using the length convention of the arithmetic discussion.",
+        "correspondence": {
+          "conclusion": "The graph is bipartite and for its diagonal sign matrix $S$ one has $SLS=Q$. Thus the characteristic polynomials, spectra and eigenvalue multiplicities agree. In particular $\\operatorname{mm}_L(G)=\\dim G$ if and only if $\\operatorname{mm}_Q(G)=\\dim G$.",
+          "correspondence": "The sorted same-parity lengths at least two use the scope introduced at note.tex lines 630–633, with sorting merely fixing the path labels. The Bool coloring gives a bipartition and its diagonal sign matrix is its own inverse, so `signs * L * signs = Q` is exactly the conjugacy at lines 893–895. The characteristic-polynomial, multiplicity, and equality clauses give its immediate spectral consequences, with (2,2,2) and (3,3,3) demonstrating that both parity branches and repeated lengths occur. The fields and other-result role reflect the stated consequence.",
+          "definitions": "$\\Theta_{a,b,c}$ is the union of three internally disjoint paths of edge lengths $a,b,c$ with common terminals. For adjacency matrix $A$ and diagonal degree matrix $D$, $L=D-A$, $Q=D+A$. A bipartition colors adjacent vertices differently using two colors. Its diagonal sign matrix changes signs on one part and acts by the identity on the other. The maximum multiplicity is the largest eigenvalue multiplicity and metric dimension is the minimum size of a distance-resolving set.",
+          "hypotheses": "$2\\le a\\le b\\le c$ and $a,b,c$ all have the same parity. Sorting gives a choice of path labels.",
+          "reviewer": "site-review-JH42EzEWvuqerNv_odQEYrL3voae5NlSbKcmu1m1CCo",
+          "scope": "Original curated target direct-d1e06e5f5169f4b487126194 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "The graph $\\Theta_{a,b,c}$ consists of three paths of edge lengths $a,b,c$ with the same two terminals and disjoint interiors. Its edges are exactly the edges of those paths. For a graph $G$ with adjacency matrix $A$ and diagonal degree matrix $D$, write $L=D-A$ for its Laplacian and $Q=D+A$ for its signless Laplacian. Multiplicity means algebraic multiplicity, the order of a real root of $\\det(zI-X)$ for the matrix $X$, extended by zero at real numbers outside the spectrum. Write $\\operatorname{mm}_X(G)$ for the largest algebraic eigenvalue multiplicity of the matrix $X$ on $G$. The metric dimension $\\dim G$ is the minimum size of a set of vertices whose shortest-path distances distinguish every pair of vertices. For integer lengths $2\\le a\\le b\\le c$ that are all even or all odd, $G=\\Theta_{a,b,c}$ is bipartite, meaning its vertices can be colored in two colors with different colors at the ends of every edge. There is such a coloring for which the diagonal matrix $S$, taking $+1$ on one color and $-1$ on the other, satisfies $SLS=Q$. In particular $L$ and $Q$ have the same characteristic polynomial and the same multiplicity at every real value. Hence $\\operatorname{mm}_L(G)=\\dim G$ if and only if $\\operatorname{mm}_Q(G)=\\dim G$."
+        },
+        "dependencies": "The theta-path construction and the effect of a bipartition sign change on the adjacency and degree matrices.",
+        "domains": "The sorted edge lengths $a,b,c$ are naturals. Vectors, diagonal entries, matrix entries and eigenvalues are real. Colors range over two values.",
+        "evidence": {
+          "audit_sha256": "be9fee8f9bb2931961862356dad55eb161fdba4aacea6ccea5716f9bf88adc9d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bae9a29bef488a5cffec1366f679505218e8809d1aed6378425a7f2f80dcf4f6"
+        },
+        "nonvacuity": "The finite-comparison data in theta-census.json include both the all-even triple $(2,2,2)$ and the all-odd triple $(3,3,3)$, as well as the distinct all-even triple $(2,4,6)$.",
+        "preparer": "site-publication-898bed98c528f62b9c0972c9fcd6f2b402e1e570",
+        "reviewer": "site-review-JH42EzEWvuqerNv_odQEYrL3voae5NlSbKcmu1m1CCo",
+        "source_sha256": "08c26c09f9c9fcec10e566ca4571ac3d570efd714f7825c4ce56dc0b1ce7364a",
+        "target_digest": "728173ab36f592f4c3149e2fb94e4b579f5cd14b8fb59bf6b49dedf52a1c93b3"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "898bed98c528f62b9c0972c9fcd6f2b402e1e570",
         "sha256": "08c26c09f9c9fcec10e566ca4571ac3d570efd714f7825c4ce56dc0b1ce7364a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "728173ab36f592f4c3149e2fb94e4b579f5cd14b8fb59bf6b49dedf52a1c93b3"
     }
   }
