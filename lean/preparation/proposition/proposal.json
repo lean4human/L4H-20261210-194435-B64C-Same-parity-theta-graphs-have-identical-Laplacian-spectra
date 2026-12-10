@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph $\\Theta_{a,b,c}$ consists of three paths of edge lengths $a,b,c$ with the same two terminals and disjoint interiors. Its edges are exactly the edges of those paths. For a graph $G$ with adjacency matrix $A$ and diagonal degree matrix $D$, write $L=D-A$ for its Laplacian and $Q=D+A$ for its signless Laplacian. Multiplicity means algebraic multiplicity, the order of a real root of $\\det(zI-X)$ for the matrix $X$, extended by zero at real numbers outside the spectrum. Write $\\operatorname{mm}_X(G)$ for the largest algebraic eigenvalue multiplicity of the matrix $X$ on $G$. The metric dimension $\\dim G$ is the minimum size of a set of vertices whose shortest-path distances distinguish every pair of vertices. For integer lengths $2\\le a\\le b\\le c$ that are all even or all odd, $G=\\Theta_{a,b,c}$ is bipartite, meaning its vertices can be colored in two colors with different colors at the ends of every edge. There is such a coloring for which the diagonal matrix $S$, taking $+1$ on one color and $-1$ on the other, satisfies $SLS=Q$. In particular $L$ and $Q$ have the same characteristic polynomial and the same multiplicity at every real value. Hence $\\operatorname{mm}_L(G)=\\dim G$ if and only if $\\operatorname{mm}_Q(G)=\\dim G$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- note.tex, Sections 1 and 4. Two terminals and the interior vertices of three paths.\nabbrev ThetaVertex (lengths : Fin 3 → ℕ) :=\n  Fin 2 ⊕ (Σ i : Fin 3, Fin (lengths i - 1))\n\n-- note.tex, Section 4. Adjacency consists precisely of the edges along the three paths.\ndef thetaGraph (lengths : Fin 3 → ℕ) : SimpleGraph (ThetaVertex lengths) :=\n  SimpleGraph.fromRel fun x y =>\n    match x, y with\n    | .inl u, .inl v => u = 0 ∧ v = 1 ∧ ∃ i, lengths i = 1\n    | .inl u, .inr ⟨_, j⟩ => u = 0 ∧ j.val = 0\n    | .inr ⟨i, j⟩, .inl v => v = 1 ∧ j.val + 1 = lengths i - 1\n    | .inr ⟨i, j⟩, .inr ⟨i', j'⟩ => i = i' ∧ j.val + 1 = j'.val\n\n-- note.tex, Section 4. The three path lengths in order.\nabbrev thetaLengths (a b c : ℕ) : Fin 3 → ℕ :=\n  ![a, b, c]\n\n-- note.tex, Sections 1 and 3. M_e = D - e A.\nnoncomputable def spectralMatrix {V : Type} [Fintype V]\n    (G : SimpleGraph V) (e : ℝ) : Matrix V V ℝ := by\n  classical\n  exact G.degMatrix ℝ - e • G.adjMatrix ℝ\n\n-- note.tex, Section 3. Algebraic eigenvalue multiplicity for the real symmetric matrices.\nnoncomputable def eigenMultiplicity {V : Type} [Fintype V]\n    (G : SimpleGraph V) (e eigenvalue : ℝ) : ℕ := by\n  classical\n  exact (spectralMatrix G e).charpoly.rootMultiplicity eigenvalue\n\n-- note.tex, Section 1. The largest eigenvalue multiplicity.\nnoncomputable def maxMultiplicity {V : Type} [Fintype V]\n    (G : SimpleGraph V) (e : ℝ) : ℕ :=\n  sSup (Set.range (eigenMultiplicity G e))\n\n-- note.tex, Section 1. The minimum size of a set of vertices that distinguishes distance profiles.\nnoncomputable def metricDimension {V : Type} (G : SimpleGraph V) : ℕ :=\n  sInf {n : ℕ | ∃ S : Finset V, S.card = n ∧\n    ∀ u v : V, u ≠ v → ∃ w ∈ S, G.dist u w ≠ G.dist v w}\n\ndef wishpool_target_prop : Prop :=\n  by\n    classical\n    exact ∀ a b c : ℕ, 2 ≤ a → a ≤ b → b ≤ c → a % 2 = b % 2 → b % 2 = c % 2 →\n      let lengths := thetaLengths a b c\n      let G := thetaGraph lengths\n      let L := spectralMatrix G 1\n      let Q := spectralMatrix G (-1)\n      (∃ color : ThetaVertex lengths → Bool,\n        (∀ u v, G.Adj u v → color u ≠ color v) ∧\n        let signs := Matrix.diagonal (fun v => if color v then (-1 : ℝ) else 1)\n        signs * L * signs = Q) ∧\n      L.charpoly = Q.charpoly ∧\n      (∀ value : ℝ, eigenMultiplicity G 1 value = eigenMultiplicity G (-1) value) ∧\n      (maxMultiplicity G 1 = metricDimension G ↔ maxMultiplicity G (-1) = metricDimension G)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-898bed98c528f62b9c0972c9fcd6f2b402e1e570",
+  "reading": {
+    "en": {
+      "contribution": "Color each path alternately starting with the same color at the first terminal. The common parity gives a consistent color at the other terminal, and the diagonal sign matrix then fixes $D$ and negates $A$ by conjugation. Similarity preserves the entire characteristic polynomial, so both equality tests have the same outcome.",
+      "credit": "Haobo Ma and Wenlin Zhang give the same-parity consequence in their treatment of Problem 29 of Alfuraidan, Khan and Sauras-Altuzarra.",
+      "motivation": "The paper uses the bipartite case to explain why the two equality tests can differ only in other parity configurations.",
+      "statement": "The graph $\\Theta_{a,b,c}$ consists of three paths of edge lengths $a,b,c$ with the same two terminals and disjoint interiors. Its edges are exactly the edges of those paths. For a graph $G$ with adjacency matrix $A$ and diagonal degree matrix $D$, write $L=D-A$ for its Laplacian and $Q=D+A$ for its signless Laplacian. Multiplicity means algebraic multiplicity, the order of a real root of $\\det(zI-X)$ for the matrix $X$, extended by zero at real numbers outside the spectrum. Write $\\operatorname{mm}_X(G)$ for the largest algebraic eigenvalue multiplicity of the matrix $X$ on $G$. The metric dimension $\\dim G$ is the minimum size of a set of vertices whose shortest-path distances distinguish every pair of vertices. For integer lengths $2\\le a\\le b\\le c$ that are all even or all odd, $G=\\Theta_{a,b,c}$ is bipartite, meaning its vertices can be colored in two colors with different colors at the ends of every edge. There is such a coloring for which the diagonal matrix $S$, taking $+1$ on one color and $-1$ on the other, satisfies $SLS=Q$. In particular $L$ and $Q$ have the same characteristic polynomial and the same multiplicity at every real value. Hence $\\operatorname{mm}_L(G)=\\dim G$ if and only if $\\operatorname{mm}_Q(G)=\\dim G$.",
+      "title": "Same-parity theta graphs have identical Laplacian spectra"
+    },
+    "zh": {
+      "contribution": "从第一个端点的同一种颜色开始，沿各条路径交替染色。由于三条路径的长度奇偶性相同，另一端点的颜色一致，而用对角符号矩阵作共轭保持 $D$ 不变并将 $A$ 变为其相反数。相似变换保持整个特征多项式，所以两个等式的判定结果相同。",
+      "credit": "Haobo Ma 和 Wenlin Zhang 在处理 Alfuraidan、Khan 和 Sauras-Altuzarra 的问题 29 时给出了这个同奇偶情形的结论。",
+      "motivation": "论文用二分图情形说明，只有在其他奇偶配置下，两个等式的判定结果才可能不同。",
+      "statement": "图 $\\Theta_{a,b,c}$ 由三条边数分别为 $a,b,c$ 的路径组成。这三条路径共用两个端点，内部顶点两两不交，图的边恰为这三条路径的边。对邻接矩阵为 $A$、以各顶点的度为对角元的矩阵为 $D$ 的图 $G$，记其拉普拉斯矩阵为 $L=D-A$，无符号拉普拉斯矩阵为 $Q=D+A$。重数指代数重数，即实数作为矩阵 $X$ 的特征多项式 $\\det(zI-X)$ 的根的重数。谱以外的实数重数记为零。记 $\\operatorname{mm}_X(G)$ 为图 $G$ 的矩阵 $X$ 的最大特征值代数重数。度量维数 $\\dim G$ 是能够区分任意两个顶点的最小顶点集的大小，其中区分依据是到集合中各顶点的最短路径距离。若整数长度 $2\\le a\\le b\\le c$ 全为偶数或全为奇数，则 $G=\\Theta_{a,b,c}$ 是二分图，即可以用两种颜色给顶点染色，使每条边的两个端点颜色不同。存在这样的染色，使得在一类顶点上取 $+1$、在另一类上取 $-1$ 的对角矩阵 $S$ 满足 $SLS=Q$。特别地，$L$ 和 $Q$ 的特征多项式相同，且在每个实数处的重数都相同。因此 $\\operatorname{mm}_L(G)=\\dim G$ 当且仅当 $\\operatorname{mm}_Q(G)=\\dim G$。",
+      "title": "同奇偶 θ 图的两种拉普拉斯矩阵同谱"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-194435-B64C-Same-parity-theta-graphs-have-identical-Laplacian-spectra",
+  "review_scope": {
+    "boundary_cases": "All-even and all-odd triples are included, with repeated lengths allowed. The length-two lower endpoint is included, using the length convention of the arithmetic discussion.",
+    "correspondence": {
+      "conclusion": "The graph is bipartite and for its diagonal sign matrix $S$ one has $SLS=Q$. Thus the characteristic polynomials, spectra and eigenvalue multiplicities agree. In particular $\\operatorname{mm}_L(G)=\\dim G$ if and only if $\\operatorname{mm}_Q(G)=\\dim G$.",
+      "correspondence": "The sorted same-parity lengths at least two use the scope introduced at note.tex lines 630–633, with sorting merely fixing the path labels. The Bool coloring gives a bipartition and its diagonal sign matrix is its own inverse, so `signs * L * signs = Q` is exactly the conjugacy at lines 893–895. The characteristic-polynomial, multiplicity, and equality clauses give its immediate spectral consequences, with (2,2,2) and (3,3,3) demonstrating that both parity branches and repeated lengths occur. The fields and other-result role reflect the stated consequence.",
+      "definitions": "$\\Theta_{a,b,c}$ is the union of three internally disjoint paths of edge lengths $a,b,c$ with common terminals. For adjacency matrix $A$ and diagonal degree matrix $D$, $L=D-A$, $Q=D+A$. A bipartition colors adjacent vertices differently using two colors. Its diagonal sign matrix changes signs on one part and acts by the identity on the other. The maximum multiplicity is the largest eigenvalue multiplicity and metric dimension is the minimum size of a distance-resolving set.",
+      "hypotheses": "$2\\le a\\le b\\le c$ and $a,b,c$ all have the same parity. Sorting gives a choice of path labels.",
+      "reviewer": "site-review-JH42EzEWvuqerNv_odQEYrL3voae5NlSbKcmu1m1CCo",
+      "scope": "Original curated target direct-d1e06e5f5169f4b487126194 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "The graph $\\Theta_{a,b,c}$ consists of three paths of edge lengths $a,b,c$ with the same two terminals and disjoint interiors. Its edges are exactly the edges of those paths. For a graph $G$ with adjacency matrix $A$ and diagonal degree matrix $D$, write $L=D-A$ for its Laplacian and $Q=D+A$ for its signless Laplacian. Multiplicity means algebraic multiplicity, the order of a real root of $\\det(zI-X)$ for the matrix $X$, extended by zero at real numbers outside the spectrum. Write $\\operatorname{mm}_X(G)$ for the largest algebraic eigenvalue multiplicity of the matrix $X$ on $G$. The metric dimension $\\dim G$ is the minimum size of a set of vertices whose shortest-path distances distinguish every pair of vertices. For integer lengths $2\\le a\\le b\\le c$ that are all even or all odd, $G=\\Theta_{a,b,c}$ is bipartite, meaning its vertices can be colored in two colors with different colors at the ends of every edge. There is such a coloring for which the diagonal matrix $S$, taking $+1$ on one color and $-1$ on the other, satisfies $SLS=Q$. In particular $L$ and $Q$ have the same characteristic polynomial and the same multiplicity at every real value. Hence $\\operatorname{mm}_L(G)=\\dim G$ if and only if $\\operatorname{mm}_Q(G)=\\dim G$."
+    },
+    "dependencies": "The theta-path construction and the effect of a bipartition sign change on the adjacency and degree matrices.",
+    "domains": "The sorted edge lengths $a,b,c$ are naturals. Vectors, diagonal entries, matrix entries and eigenvalues are real. Colors range over two values.",
+    "nonvacuity": "The finite-comparison data in theta-census.json include both the all-even triple $(2,2,2)$ and the all-odd triple $(3,3,3)$, as well as the distinct all-even triple $(2,4,6)$.",
+    "preparer": "site-publication-898bed98c528f62b9c0972c9fcd6f2b402e1e570",
+    "reviewer": "site-review-JH42EzEWvuqerNv_odQEYrL3voae5NlSbKcmu1m1CCo",
+    "source_sha256": "08c26c09f9c9fcec10e566ca4571ac3d570efd714f7825c4ce56dc0b1ce7364a",
+    "target_digest": "728173ab36f592f4c3149e2fb94e4b579f5cd14b8fb59bf6b49dedf52a1c93b3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 630–634, 892–895",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang give the same-parity consequence in their treatment of Problem 29 of Alfuraidan, Khan and Sauras-Altuzarra.",
+    "revision": "898bed98c528f62b9c0972c9fcd6f2b402e1e570",
+    "sha256": "08c26c09f9c9fcec10e566ca4571ac3d570efd714f7825c4ce56dc0b1ce7364a"
+  },
+  "source_digest": "08c26c09f9c9fcec10e566ca4571ac3d570efd714f7825c4ce56dc0b1ce7364a",
+  "sources": {
+    "README.md": {
+      "sha256": "08c26c09f9c9fcec10e566ca4571ac3d570efd714f7825c4ce56dc0b1ce7364a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- note.tex, Sections 1 and 4. Two terminals and the interior vertices of three paths.\nabbrev ThetaVertex (lengths : Fin 3 → ℕ) :=\n  Fin 2 ⊕ (Σ i : Fin 3, Fin (lengths i - 1))\n\n-- note.tex, Section 4. Adjacency consists precisely of the edges along the three paths.\ndef thetaGraph (lengths : Fin 3 → ℕ) : SimpleGraph (ThetaVertex lengths) :=\n  SimpleGraph.fromRel fun x y =>\n    match x, y with\n    | .inl u, .inl v => u = 0 ∧ v = 1 ∧ ∃ i, lengths i = 1\n    | .inl u, .inr ⟨_, j⟩ => u = 0 ∧ j.val = 0\n    | .inr ⟨i, j⟩, .inl v => v = 1 ∧ j.val + 1 = lengths i - 1\n    | .inr ⟨i, j⟩, .inr ⟨i', j'⟩ => i = i' ∧ j.val + 1 = j'.val\n\n-- note.tex, Section 4. The three path lengths in order.\nabbrev thetaLengths (a b c : ℕ) : Fin 3 → ℕ :=\n  ![a, b, c]\n\n-- note.tex, Sections 1 and 3. M_e = D - e A.\nnoncomputable def spectralMatrix {V : Type} [Fintype V]\n    (G : SimpleGraph V) (e : ℝ) : Matrix V V ℝ := by\n  classical\n  exact G.degMatrix ℝ - e • G.adjMatrix ℝ\n\n-- note.tex, Section 3. Algebraic eigenvalue multiplicity for the real symmetric matrices.\nnoncomputable def eigenMultiplicity {V : Type} [Fintype V]\n    (G : SimpleGraph V) (e eigenvalue : ℝ) : ℕ := by\n  classical\n  exact (spectralMatrix G e).charpoly.rootMultiplicity eigenvalue\n\n-- note.tex, Section 1. The largest eigenvalue multiplicity.\nnoncomputable def maxMultiplicity {V : Type} [Fintype V]\n    (G : SimpleGraph V) (e : ℝ) : ℕ :=\n  sSup (Set.range (eigenMultiplicity G e))\n\n-- note.tex, Section 1. The minimum size of a set of vertices that distinguishes distance profiles.\nnoncomputable def metricDimension {V : Type} (G : SimpleGraph V) : ℕ :=\n  sInf {n : ℕ | ∃ S : Finset V, S.card = n ∧\n    ∀ u v : V, u ≠ v → ∃ w ∈ S, G.dist u w ≠ G.dist v w}\n\ndef wishpool_target_prop : Prop :=\n  by\n    classical\n    exact ∀ a b c : ℕ, 2 ≤ a → a ≤ b → b ≤ c → a % 2 = b % 2 → b % 2 = c % 2 →\n      let lengths := thetaLengths a b c\n      let G := thetaGraph lengths\n      let L := spectralMatrix G 1\n      let Q := spectralMatrix G (-1)\n      (∃ color : ThetaVertex lengths → Bool,\n        (∀ u v, G.Adj u v → color u ≠ color v) ∧\n        let signs := Matrix.diagonal (fun v => if color v then (-1 : ℝ) else 1)\n        signs * L * signs = Q) ∧\n      L.charpoly = Q.charpoly ∧\n      (∀ value : ℝ, eigenMultiplicity G 1 value = eigenMultiplicity G (-1) value) ∧\n      (maxMultiplicity G 1 = metricDimension G ↔ maxMultiplicity G (-1) = metricDimension G)\n",
+    "state": "preparing",
+    "target_digest": "728173ab36f592f4c3149e2fb94e4b579f5cd14b8fb59bf6b49dedf52a1c93b3"
+  },
+  "target_id": "proposition"
+}
